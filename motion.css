@@ -1,0 +1,87 @@
+/* ===== Akl Mama motion layer (transform + opacity only) ===== */
+
+/* --- entrance reveals: hidden state only exists when JS enabled motion --- */
+html.m-ready .m-reveal{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
+html.m-ready .m-reveal.m-in{
+  opacity:1;transform:translate3d(0,0,0) scale(1);
+  transition:opacity .5s cubic-bezier(.22,.7,.2,1) var(--d,0ms),
+             transform .62s cubic-bezier(.22,.7,.2,1) var(--d,0ms);
+}
+
+/* --- header: shrink + denser blur on scroll --- */
+.hd{
+  transition:box-shadow .28s ease,-webkit-backdrop-filter .3s ease,backdrop-filter .3s ease;
+}
+.hd.m-shrink{
+  box-shadow:0 8px 22px rgba(20,18,18,.10);
+  -webkit-backdrop-filter:saturate(190%) blur(20px);backdrop-filter:saturate(190%) blur(20px);
+}
+.hd .brand,.hd .ic{transition:transform .3s cubic-bezier(.22,.7,.2,1)}
+.hd.m-shrink .brand{transform:scale(.9)}
+.hd.m-shrink .ic{transform:scale(.92)}
+.hd.m-shrink .brand .logo{transform:scale(.9)}
+.hd .brand .logo{transition:transform .3s cubic-bezier(.22,.7,.2,1)}
+
+/* --- category circles: hover / press / active --- */
+.cat .th{transition:transform .38s cubic-bezier(.22,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.cat .th img{transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+.cat{transition:transform .12s linear}
+.cat.on .th{transform:scale(1.05)}
+.cat.on .th img{transform:scale(1.06)}
+@media (hover:hover){
+  .cat:hover .th{transform:scale(1.09);border-color:var(--red)}
+  .cat:hover .th img{transform:scale(1.12)}
+}
+.cat:active .th{transform:scale(.94)}
+@keyframes m-cat-pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1.05)}}
+.cat.m-tap .th{animation:m-cat-pop .44s cubic-bezier(.22,.7,.2,1)}
+
+/* --- product cards: lift + image zoom --- */
+.card{transition:transform .35s cubic-bezier(.22,.7,.2,1)}
+.card .img img{transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+@media (hover:hover){
+  .card:hover{transform:translate3d(0,-3px,0)}
+  .card:hover .img img{transform:scale(1.08)}
+}
+.card:active{transform:scale(.985)}
+.card:active .img img{transform:scale(1.05)}
+
+/* --- add button: breathing pulse ring --- */
+.add{position:relative;isolation:isolate}
+.add::after{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;
+  border:2px solid var(--red);opacity:0;pointer-events:none;
+}
+.add.m-pulse::after{animation:m-ring 2.4s cubic-bezier(.22,.7,.2,1) infinite}
+.add.m-pulse svg{animation:m-breathe 2.4s ease-in-out infinite}
+@keyframes m-ring{0%{transform:scale(1);opacity:.5}72%{transform:scale(1.42);opacity:0}100%{transform:scale(1.42);opacity:0}}
+@keyframes m-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* --- fly-to-cart ghost + badge pop --- */
+.m-fly{
+  position:fixed;z-index:60;pointer-events:none;overflow:hidden;border-radius:13px;
+  background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.22);
+  transform-origin:50% 50%;
+}
+.m-fly img{width:100%;height:100%;object-fit:cover}
+@keyframes m-badge-pop{0%{transform:scale(1)}35%{transform:scale(1.4)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.badge.m-pop,.nbadge.m-pop{animation:m-badge-pop .46s cubic-bezier(.22,.7,.2,1)}
+
+/* --- bottom nav: sliding active pill --- */
+.bnav{overflow:hidden}
+.bnav>*{z-index:1}
+.bnav .m-pill{
+  position:absolute;top:6px;height:28px;width:46px;border-radius:12px;
+  background:var(--red-soft);pointer-events:none;z-index:0;
+  transition:transform .36s cubic-bezier(.22,.7,.2,1),opacity .2s ease;
+}
+.bnav.m-haspill .on .iw{background:transparent}
+@keyframes m-nav-pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.bnav .m-tapped .iw{animation:m-nav-pop .4s cubic-bezier(.22,.7,.2,1)}
+
+@media (prefers-reduced-motion:reduce){
+  html.m-ready .m-reveal{opacity:1!important;transform:none!important}
+  .hd.m-shrink .brand,.hd.m-shrink .ic,.hd.m-shrink .brand .logo{transform:none}
+  .cat .th,.card,.card .img img{transform:none!important}
+  .bnav .m-pill{display:none}
+}

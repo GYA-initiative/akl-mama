@@ -190,6 +190,7 @@ aside#mnu a.pri{background:var(--red-soft);border-color:transparent;color:var(--
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -376,5 +377,6 @@ loadMenu();
 const sent={};window.hit=function(ev){if(sent[ev])return;sent[ev]=1;try{fetch(SBU+"/rest/v1/rpc/mama_hit",{method:"POST",keepalive:true,headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs","Content-Type":"application/json"},body:JSON.stringify({p_vid:v,p_ev:ev})})}catch(e){}};hit("visit")})();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".add"))hit("cart")});
 </script>
+<script src="motion.js" defer></script>
 </body>
 </html>
